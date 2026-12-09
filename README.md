@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+# VR Infra Properties
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive website for a Hyderabad real-estate company that sells residential villa plots. Visitors can browse projects, view plot and location details, and get in touch.
 
-Currently, two official plugins are available:
+**Live demo:** https://vrinfraproperties.venkatravipati.in/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Preview
 
-## React Compiler
+<img width="1068" height="617" alt="image" src="https://github.com/user-attachments/assets/063ae8b5-93f8-4666-887d-a363b4c37ce6" /> 
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<img width="1064" height="615" alt="image" src="https://github.com/user-attachments/assets/d6a748d6-cbc5-4443-8670-c36a40d19403" />
 
-## Expanding the ESLint configuration
+<img width="1063" height="611" alt="image" src="https://github.com/user-attachments/assets/d55ebce5-05dc-4c2d-b76e-0fae9b49b4f3" />
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Seven routes: Home, Projects, Project Detail, Services, About, Contact and a 404 page
+- Pages are code-split with `React.lazy` and `Suspense`
+- Content is data-driven: company info, navigation and projects live in `src/data/`, so copy can change without touching components
+- Project listing sorted with ongoing projects first, and dynamic detail pages at `/projects/:slug`
+- Project detail page with phase image switcher, project highlights and location highlights
+- GSAP animations: SplitText headings and ScrollTrigger reveals
+- Responsive layout with a slide-in mobile menu
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Framework:** React 19, TypeScript
+- **Build tool:** Vite
+- **Styling:** Tailwind CSS 4
+- **Routing:** React Router
+- **Animation:** GSAP (`@gsap/react`, SplitText, ScrollTrigger)
+- **Icons:** lucide-react
+- **Hosting:** Cloudflare Pages
 
+## Getting Started
+
+**Prerequisites:** Node.js 20 or later and npm.
+
+```bash
+# Clone the repository
+git clone https://github.com/venkat-ravipati/vr-infra-properties.git
+cd vr-infra-properties
+
+# Install dependencies
+npm install
+
+# Start the dev server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Other scripts:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Description |
+| --- | --- |
+| `npm run build` | Type-check and create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project Structure
 
 ```
+src/
+├── components/
+│   ├── layout/      # Navbar, Footer, ScrollToTop
+│   └── project/     # ProjectCard
+├── data/            # info.ts, links.ts, projects.ts (site content)
+├── pages/           # Home, Projects, ProjectDetail, Services, About, Contact, NotFound
+├── App.tsx          # Routes
+└── main.tsx
+```
+
+## Updating Content
+
+Company details, navigation links and projects are plain TypeScript files in `src/data/`. Edit `info.ts` for company info, `links.ts` for nav and social links, and `projects.ts` to add or change projects.
